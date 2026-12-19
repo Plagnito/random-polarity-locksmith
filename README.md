@@ -1,26 +1,36 @@
 # Polarity Locksmith
 
-A small, self-contained magnetic logic puzzle for the Plagnito Random collection.
+Un jeu de réflexion magnétique en français conçu pour le catalogue **Plagnito Random**.
 
-You are the night locksmith of a museum devoted to impossible locks. You never move the key directly: you reverse electromagnets, read the field preview, and pulse the system to guide the key into its lock.
+Vous assurez la garde de nuit d’un musée consacré aux serrures impossibles. La clé reste enfermée dans chaque mécanisme : inversez les polarités des électro-aimants, lisez la prévision du champ net, puis envoyez une impulsion pour déplacer la clé d’une case à la fois jusqu’à la serrure.
 
-## Start here
+## Fonctionnalités
 
-1. Read `GEMINI.md` and `PLAN.md`.
-2. Open `AI_STUDIO_PROMPT.md` and paste its full contents into Google AI Studio after importing this repository.
-3. Build the complete game. Do not stop at a mock-up or a design proposal.
-4. Before publishing, follow `PUBLISHING.md` and `PUBLISH_CHECKLIST.md`.
+- **20 niveaux faits à la main** répartis en 4 chapitres (L’établi de l’apprenti, La galerie blindée, Le caveau impossible, L’annexe des inversions), tous vérifiés par recherche BFS optimale.
+- **Physique magnétique déterministe** : attraction/répulsion selon le signe (`+` / `−`), décroissance en `1/d²`, départage horizontal explicite en cas d’égalité (`|Fx| = |Fy|`), bobines doubles (`×2`), bornes d’inversion de charge de la clé (`±`), plaques écrans en mu-métal fixes et escamotables liées à des relais (`α` / `β`).
+- **Lecture du champ & confort de jeu** : carte de boussoles optionnelle (`B`), trajectoire fantôme multi-coups (`T`), trace de tentative, décomposition `Fx` / `Fy` à l’inspection, barre de domination (`%`), mode tactile sécurisé (`Tap : voir / inverser`) et annotations gravées sur les premiers tableaux.
+- **Atelier du conservateur intégré** : éditeur de serrures statique avec vérification BFS en direct dans le navigateur, calcul du par optimal, copie/essai de la solution et partage sans serveur via l’ancre d’URL (`#atelier=...`).
+- **Outils & maîtrise** : annulation illimitée (charge de la clé et trace restaurées), redémarrage immédiat, 3 indices gradués par niveau, étoiles de laiton et badges de maîtrise (*Par atteint*, *Sans impulsion bloquée*, *Sans indice*).
+- **Accessibilité & hors ligne** : polarités distinguées par la forme et le symbole en plus de la couleur, souris/tactile/clavier, respect de `prefers-reduced-motion`, audio Web Audio adaptatif modulé par la force du champ avec bouton muet.
+- **Aucune persistance** : toute la progression reste en mémoire pour la durée de la visite et se réinitialise au rechargement de la page.
 
-## Non-negotiable catalogue constraints
+## Commandes
 
-- This repository name starts with `random-`.
-- The published piece must be a static, browser-only application.
-- Commit the generated `dist/` directory. It must contain the actual built `index.html` and every asset it references.
-- Vite must use `base: './'` so assets resolve from the catalogue subpath.
-- Do not depend on a server, API, account, API key, external database, or persistent browser storage.
+```bash
+npm install
+npm run dev       # Lance le serveur de développement Vite sur le port 3000
+npm test          # Exécute les tests unitaires et vérifie les 20 niveaux (Vitest)
+npm run typecheck # Vérifie les types TypeScript
+npm run build     # Génère le build statique relatif dans dist/
+```
 
-The `dist/` directory is intentionally **not** ignored by `.gitignore`.
+## Contraintes catalogue
 
-## Metadata
+- Build statique Vite avec `base: './'` (chemins relatifs compatibles avec un sous-chemin).
+- Aucun serveur, API, clé d’environnement, police ou ressource CDN externe.
+- Aucun stockage persistant (`localStorage`, `sessionStorage`, IndexedDB, cookies).
+- Le dossier `dist/` est généré par `npm run build` et n’est pas ignoré par `.gitignore`.
 
-The catalogue metadata is in `random.json` at the repository root.
+## Métadonnées
+
+Les métadonnées du catalogue se trouvent dans `random.json` à la racine du dépôt.

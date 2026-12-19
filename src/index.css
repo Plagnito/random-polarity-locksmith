@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", "Menlo", monospace;
+
+  --color-paper: #f3eee3;
+  --color-paper-light: #faf7f1;
+  --color-paper-deep: #e7dfd0;
+  --color-ink: #221f1c;
+  --color-ink-muted: #5c5347;
+  --color-ink-faint: #847a6c;
+  --color-rule: #cfc3ad;
+  --color-brass: #9b7341;
+  --color-brass-light: #c9a46d;
+  --color-brass-dark: #6f5029;
+  --color-pos: #a8442a;
+  --color-pos-soft: #f5e2dc;
+  --color-neg: #1d5a6f;
+  --color-neg-soft: #dcebf0;
+  --color-relay: #6f5c23;
+  --color-relay-soft: #efe9d4;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 252, 245, 0.72), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(207, 195, 173, 0.35), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-dark);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-measure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-frame {
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-rule);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 10px 28px -18px rgba(34, 31, 28, 0.32);
+}
+
+.brass-rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #e4ca9a, #9b7341 65%, #5b401e 100%);
+  box-shadow: 0 1px 1px rgba(34, 31, 28, 0.25);
+  pointer-events: none;
+}
+
+.pulse-ripple {
+  animation: pulse-ripple 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.key-shake {
+  animation: key-shake 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes key-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  75% {
+    transform: translate(-2px, 0);
+  }
+}
+
+.key-slide {
+  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stamp-enter {
+  animation: stamp-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes stamp-enter {
+  0% {
+    transform: scale(1.18) rotate(-4deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ripple,
+  .key-shake,
+  .stamp-enter {
+    animation: none !important;
+  }
+
+  .key-slide {
+    transition-duration: 0.01ms !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
