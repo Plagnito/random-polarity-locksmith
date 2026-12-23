@@ -1,4 +1,5 @@
 import React from 'react';
+import { magnetKeysLabel } from '../game/shortcuts';
 import { formatForceComponent, formatPolarity } from '../game/physics';
 import type { FieldResult, GameState, LevelDef } from '../game/types';
 
@@ -122,7 +123,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             Électro-aimants
           </h3>
           <span className="text-xs text-[#6f6659]">
-            Touches A–{level.magnets[level.magnets.length - 1]?.label ?? 'A'}
+            {magnetKeysLabel(level.magnets)}
           </span>
         </div>
 

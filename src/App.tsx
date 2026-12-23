@@ -28,6 +28,7 @@ import {
   predictTrajectory,
   undoMove,
 } from './game/physics';
+import { resolveShortcut } from './game/shortcuts';
 import type { GameState, LevelDef, LevelProgress } from './game/types';
 
 type Screen = 'title' | 'playing' | 'editor';
@@ -228,7 +229,9 @@ export function App(): React.ReactElement {
         (target.tagName === 'BUTTON' ||
           target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT');
+          target.tagName === 'SELECT' ||
+          // Un aimant choisi au clavier : Espace l'inverse, sans envoyer aussi une impulsion.
+          target.getAttribute('role') === 'button');
 
       if (e.key === 'Escape') {
         if (showCatalog) setShowCatalog(false);
@@ -240,21 +243,25 @@ export function App(): React.ReactElement {
         return;
       }
 
-      const lower = e.key.toLowerCase();
+      // Ctrl+R, Ctrl+C… appartiennent au navigateur.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-      if (lower === 'm') {
+      const shortcut = resolveShortcut(e.key, level.magnets);
+      const action = shortcut && 'action' in shortcut ? shortcut.action : null;
+
+      if (action === 'mute') {
         e.preventDefault();
         setMuted((m) => !m);
         return;
       }
 
-      if (lower === 'b') {
+      if (action === 'compass') {
         e.preventDefault();
         setShowCompass((v) => !v);
         return;
       }
 
-      if (lower === 't') {
+      if (action === 'trajectory') {
         e.preventDefault();
         setShowTrajectory((v) => !v);
         return;
@@ -274,39 +281,28 @@ export function App(): React.ReactElement {
         return;
       }
 
-      if (lower === 'z' || e.key === 'Backspace') {
+      if (action === 'undo' || e.key === 'Backspace') {
         e.preventDefault();
         handleUndo();
         return;
       }
 
-      if (lower === 'r') {
+      if (action === 'restart') {
         e.preventDefault();
         handleRestart();
         return;
       }
 
-      if (lower === 'h') {
+      if (action === 'hint') {
         e.preventDefault();
         handleRevealHint();
         return;
       }
 
       // Magnet shortcuts: letters A-F or digits 1-6
-      const magnetByLetter = level.magnets.find((m) => m.label.toLowerCase() === lower);
-      if (magnetByLetter) {
+      if (shortcut && 'magnetId' in shortcut) {
         e.preventDefault();
-        handleFlipMagnet(magnetByLetter.id);
-        return;
-      }
-
-      if (/^[1-6]$/.test(e.key)) {
-        const idx = Number(e.key) - 1;
-        const magnet = level.magnets[idx];
-        if (magnet) {
-          e.preventDefault();
-          handleFlipMagnet(magnet.id);
-        }
+        handleFlipMagnet(shortcut.magnetId);
       }
     };
 

@@ -104,7 +104,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({ onClose }) => {
             <dt className="font-semibold text-[#221f1c]">Raccourcis clavier</dt>
             <dd className="font-measure text-xs text-[#5c5347]">
               A–F / 1–6 : inverser un aimant · Espace / Entrée : impulsion · Z : annuler ·
-              R : recommencer · H : indice · B : boussoles · T : trajectoire · M : son
+              R : recommencer · H : indice · V : boussoles · T : trajectoire · M : son
             </dd>
           </div>
         </dl>
