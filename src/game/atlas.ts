@@ -4,15 +4,18 @@
  * et la progression dure le temps de la visite.
  */
 interface AtlasJeu {
-  capacites?: { progression?: boolean } | null;
+  capacites?: { progression?: boolean; memoire?: boolean } | null;
   charger(): Record<string, string>;
   sauver(donnees: Record<string, string>): void;
 }
 const pont = (): AtlasJeu | undefined =>
   typeof window === 'undefined' ? undefined : (window as unknown as { atlasJeu?: AtlasJeu }).atlasJeu;
 
-/** La progression est-elle gardée d'une visite à l'autre ? */
-export const progressionGardee = (): boolean => Boolean(pont()?.capacites?.progression);
+/** Gardée d'une visite à l'autre : sur le compte (`progression`), ou dans ce navigateur sans compte (`memoire`). */
+export const progressionGardee = (): boolean => {
+  const c = pont()?.capacites;
+  return Boolean(c?.progression || c?.memoire);
+};
 
 export function lireSauvegarde(): unknown {
   if (!progressionGardee()) return null;
