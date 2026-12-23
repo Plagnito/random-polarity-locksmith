@@ -1,3 +1,4 @@
+import { progressionGardee } from '../game/atlas';
 import React from 'react';
 import { CHAPTERS } from '../game/levels';
 import type { LevelDef, LevelProgress } from '../game/types';
@@ -37,7 +38,9 @@ export const LevelDrawer: React.FC<LevelDrawerProps> = ({
               Inventaire de la garde
             </h2>
             <p className="mt-1 text-xs text-[#6f6659]">
-              Les accès débloqués et étoiles sont conservés uniquement pour cette visite.
+              {progressionGardee()
+                ? 'Les accès débloqués et les étoiles sont gardés d’une visite à l’autre.'
+                : 'Les accès débloqués et étoiles sont conservés uniquement pour cette visite.'}
             </p>
           </div>
           <button

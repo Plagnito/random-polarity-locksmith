@@ -1,3 +1,4 @@
+import { progressionGardee } from '../game/atlas';
 import React from 'react';
 
 interface TitleScreenProps {
@@ -60,7 +61,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
             <p className="mt-5 border-t border-[#ddd3c0] pt-4 text-xs leading-relaxed text-[#6f6659]">
               Cette garde fonctionne entièrement hors ligne dans votre navigateur.
-              La progression est conservée en mémoire uniquement pendant cette visite.
+              {progressionGardee()
+                ? 'La progression est gardée d’une visite à l’autre.'
+                : 'La progression est conservée en mémoire uniquement pendant cette visite.'}
             </p>
           </div>
 

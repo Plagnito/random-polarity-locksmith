@@ -12,7 +12,7 @@ Vous assurez la garde de nuit d’un musée consacré aux serrures impossibles. 
 - **Atelier du conservateur intégré** : éditeur de serrures statique avec vérification BFS en direct dans le navigateur, calcul du par optimal, copie/essai de la solution et partage sans serveur via l’ancre d’URL (`#atelier=...`).
 - **Outils & maîtrise** : annulation illimitée (charge de la clé et trace restaurées), redémarrage immédiat, 3 indices gradués par niveau, étoiles de laiton et badges de maîtrise (*Par atteint*, *Sans impulsion bloquée*, *Sans indice*).
 - **Accessibilité & hors ligne** : polarités distinguées par la forme et le symbole en plus de la couleur, souris/tactile/clavier, respect de `prefers-reduced-motion`, audio Web Audio adaptatif modulé par la force du champ avec bouton muet.
-- **Aucune persistance** : toute la progression reste en mémoire pour la durée de la visite et se réinitialise au rechargement de la page.
+- **Progression** : sur random.plagnito.com, le site garde les étoiles et les serrures ouvertes (capacité `progression` de `random.json`, voir `src/game/atlas.ts`). Le jeu lui-même n'écrit rien sur l'appareil : ailleurs, tout se réinitialise au rechargement.
 
 ## Commandes
 

@@ -16,6 +16,7 @@ import {
   playWinSound,
   playZeroSound,
 } from './game/audio';
+import { ecrireSauvegarde, lireSauvegarde, progressionGardee } from './game/atlas';
 import { decodeLevelFromHash } from './game/levelCodec';
 import { LEVELS } from './game/levels';
 import {
@@ -28,6 +29,7 @@ import {
   predictTrajectory,
   undoMove,
 } from './game/physics';
+import { relire } from './game/sauvegarde';
 import { resolveShortcut } from './game/shortcuts';
 import type { GameState, LevelDef, LevelProgress } from './game/types';
 
@@ -35,11 +37,12 @@ type Screen = 'title' | 'playing' | 'editor';
 
 export function App(): React.ReactElement {
   const [screen, setScreen] = useState<Screen>('title');
-  const [levelIndex, setLevelIndex] = useState<number>(0);
+  const [saved] = useState(() => relire(lireSauvegarde(), LEVELS));
+  const [levelIndex, setLevelIndex] = useState<number>(saved.levelIndex);
   const [customLevel, setCustomLevel] = useState<LevelDef | null>(null);
-  const [state, setState] = useState<GameState>(() => createInitialState(LEVELS[0]));
-  const [unlockedCount, setUnlockedCount] = useState<number>(1);
-  const [progress, setProgress] = useState<Record<string, LevelProgress>>({});
+  const [state, setState] = useState<GameState>(() => createInitialState(LEVELS[saved.levelIndex]));
+  const [unlockedCount, setUnlockedCount] = useState<number>(saved.unlockedCount);
+  const [progress, setProgress] = useState<Record<string, LevelProgress>>(saved.progress);
   const [inspectedMagnetId, setInspectedMagnetId] = useState<string | null>(null);
   const [hintsRevealed, setHintsRevealed] = useState<number>(0);
   const [showCatalog, setShowCatalog] = useState<boolean>(false);
@@ -49,8 +52,12 @@ export function App(): React.ReactElement {
   const [showTrajectory, setShowTrajectory] = useState<boolean>(true);
   const [showTrail, setShowTrail] = useState<boolean>(true);
   const [touchInspectMode, setTouchInspectMode] = useState<boolean>(false);
-  const [muted, setMuted] = useState<boolean>(false);
+  const [muted, setMuted] = useState<boolean>(saved.muted);
   const [pulseTick, setPulseTick] = useState<number>(0);
+
+  useEffect(() => {
+    ecrireSauvegarde({ progress, unlockedCount, levelIndex, muted });
+  }, [progress, unlockedCount, levelIndex, muted]);
 
   const level = customLevel ?? LEVELS[levelIndex];
   const isCustom = customLevel !== null;
@@ -213,8 +220,7 @@ export function App(): React.ReactElement {
   }, [isCustom, levelIndex, loadLevel]);
 
   const handleRestartShift = useCallback(() => {
-    setProgress({});
-    setUnlockedCount(1);
+    // Les étoiles déjà gagnées restent : rejouer sert à les améliorer.
     setShowFinalSummary(false);
     loadLevel(0);
   }, [loadLevel]);
@@ -446,7 +452,11 @@ export function App(): React.ReactElement {
 
       {/* Quiet honest footer */}
       <footer className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#ddd3c0] pt-3 text-xs text-[#6f6659]">
-        <span>Progression en mémoire uniquement — réinitialisée au rechargement.</span>
+        <span>
+          {progressionGardee()
+            ? 'Progression gardée : vous retrouverez vos étoiles à la prochaine visite.'
+            : 'Progression en mémoire uniquement — réinitialisée au rechargement.'}
+        </span>
         <span className="font-measure">
           Clé {state.keyCharge === 1 ? '+' : '−'} · Égalité : axe horizontal prioritaire
         </span>
